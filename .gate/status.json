@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "project": "PowerReader",
+  "default_branch": "master",
+  "health": "unverified",
+  "modules": { "web": "active", "api": "active", "rewards": "active", "contracts": "active" },
+  "archived_modules": [],
+  "last_ticket": null,
+  "last_updated_at": null
+}
