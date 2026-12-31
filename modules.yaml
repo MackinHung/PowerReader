@@ -1,0 +1,23 @@
+# 試點版，模組邊界待架構審定。test_cmd 尚未實跑。
+version: 1
+default_branch: master
+modules:
+  - name: web
+    path: powerreader-next
+    depends_on: []          # 現況：shared/config.js 的 BENCHMARK 被複製進前端（隱性相依）
+    test_cmd: "cd powerreader-next && npm ci && npm test && npm run typecheck"
+  - name: api
+    path: src/workers
+    depends_on: [contracts]
+    test_cmd: "npm ci && npm test && cd src/workers && npx vitest run"
+  - name: rewards
+    path: T05_REWARD_SYSTEM
+    depends_on: []
+    test_cmd: "cd T05_REWARD_SYSTEM && npm ci && npx jest"
+  - name: contracts
+    path: shared
+    depends_on: []
+    test_cmd: "npm ci && npm run validate"
+escalate:
+  C: ["shared/**", "modules.yaml", "src/workers/migrations/**"]
+  E: [".github/**", "scripts/gate-check.sh", "*package.json", "*package-lock.json", "*wrangler.toml", "*requirements.txt", "*.env*"]
